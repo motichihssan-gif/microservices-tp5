@@ -7,7 +7,7 @@ const { ObjectId } = mongoose.Types;
 
 app.use(bodyParser.json());
 const cors = require("cors");
-app.use(cors());
+app.use(cors({ origin: "*", methods: "GET,POST,PUT,DELETE,OPTIONS", allowedHeaders: "*" }));
 
 require("./Order");
 const Order = mongoose.model("Order");

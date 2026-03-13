@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import './App.css';
 
-const API_CUSTOMERS = import.meta.env.VITE_API_CUSTOMERS || 'http://localhost:5555';
-const API_BOOKS = import.meta.env.VITE_API_BOOKS || 'http://localhost:4545';
-const API_ORDERS = import.meta.env.VITE_API_ORDERS || 'http://localhost:6666';
+const API_CUSTOMERS = (import.meta.env.VITE_API_CUSTOMERS || 'http://localhost:5555').replace(/\/$/, "");
+const API_BOOKS = (import.meta.env.VITE_API_BOOKS || 'http://localhost:4545').replace(/\/$/, "");
+const API_ORDERS = (import.meta.env.VITE_API_ORDERS || 'http://localhost:6666').replace(/\/$/, "");
 
 function App() {
   const [customers, setCustomers] = useState([]);

@@ -5,7 +5,7 @@ const mongoose = require("mongoose");
 
 app.use(bodyParser.json());
 const cors = require("cors");
-app.use(cors());
+app.use(cors({ origin: "*", methods: "GET,POST,PUT,DELETE,OPTIONS", allowedHeaders: "*" }));
 
 require("./Book");
 const Book = mongoose.model("Book");
