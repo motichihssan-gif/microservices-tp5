@@ -15,10 +15,19 @@ const Order = mongoose.model("Order");
 // Replace with your actual MongoDB URI
 const uri = "mongodb+srv://motichihssan_db_user:NE6FCgatqpeYhYxb@cluster0.ar9auvp.mongodb.net/orders?appName=Cluster0";
 
-mongoose.connect(uri).then(() => {
-    console.log("Connected to MongoDB !!!");
-}).catch(err => {
-    console.error("Failed to connect to MongoDB", err);
+const connectDB = async () => {
+    if (mongoose.connection.readyState >= 1) return;
+    try {
+        await mongoose.connect(uri);
+        console.log("Connected to MongoDB !!!");
+    } catch (err) {
+        console.error("Failed to connect to MongoDB", err);
+    }
+};
+
+app.use(async (req, res, next) => {
+    await connectDB();
+    next();
 });
 
 app.get("/", (req, res) => {
